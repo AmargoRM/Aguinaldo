@@ -7,50 +7,50 @@
   <style>
     /* === TOKENS — Dark-first design === */
     :root {
-      --bg:          #0d0a05;
-      --bg2:         #141009;
-      --surface:     #1a1208;
-      --surface2:    #22180d;
-      --text:        #bfa07a;
-      --text-dim:    #5a3f1e;
-      --text-bright: #d8c090;
-      --accent:      #c08a0c;
-      --gold:        #eec444;
-      --gold-dim:    #a07024;
-      --border:      #302010;
-      --border2:     #442e18;
+      --bg:          #05080f;
+      --bg2:         #08101e;
+      --surface:     #0e1830;
+      --surface2:    #162040;
+      --text:        #8090bc;
+      --text-dim:    #304068;
+      --text-bright: #b0c0e0;
+      --accent:      #3060c8;
+      --gold:        #7aaaf0;
+      --gold-dim:    #3460a0;
+      --border:      #182040;
+      --border2:     #243060;
     }
 
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
-        --bg:          #f0e5cc;
-        --bg2:         #e8d8b4;
-        --surface:     #ddd0a8;
-        --surface2:    #d2c090;
-        --text:        #26160a;
-        --text-dim:    #7a5a30;
-        --text-bright: #180e02;
-        --accent:      #9a6808;
-        --gold:        #6a4402;
-        --gold-dim:    #9a6808;
-        --border:      #c0985a;
-        --border2:     #a87c3c;
+        --bg:          #eef1fc;
+        --bg2:         #e4e9f8;
+        --surface:     #d8e0f4;
+        --surface2:    #ccd6f0;
+        --text:        #0a1848;
+        --text-dim:    #4060a0;
+        --text-bright: #060e30;
+        --accent:      #2448a8;
+        --gold:        #1030a0;
+        --gold-dim:    #2448a8;
+        --border:      #a0b4e0;
+        --border2:     #8098cc;
       }
     }
 
     :root[data-theme="light"] {
-      --bg:          #f0e5cc;
-      --bg2:         #e8d8b4;
-      --surface:     #ddd0a8;
-      --surface2:    #d2c090;
-      --text:        #26160a;
-      --text-dim:    #7a5a30;
-      --text-bright: #180e02;
-      --accent:      #9a6808;
-      --gold:        #6a4402;
-      --gold-dim:    #9a6808;
-      --border:      #c0985a;
-      --border2:     #a87c3c;
+      --bg:          #eef1fc;
+      --bg2:         #e4e9f8;
+      --surface:     #d8e0f4;
+      --surface2:    #ccd6f0;
+      --text:        #0a1848;
+      --text-dim:    #4060a0;
+      --text-bright: #060e30;
+      --accent:      #2448a8;
+      --gold:        #1030a0;
+      --gold-dim:    #2448a8;
+      --border:      #a0b4e0;
+      --border2:     #8098cc;
     }
 
     /* === RESET === */
@@ -497,8 +497,8 @@
       const PAD  = 14, NECK = 9;
       const CX   = W / 2, MIDY = H / 2;
       const TOPY = PAD, BOTY = H - PAD;
-      const TOPCOL  = [215, 158, 38];
-      const BOTCOL  = [120, 78, 12];
+      const TOPCOL  = [148, 190, 248];
+      const BOTCOL  = [60, 100, 190];
 
       const particles = [];
 
@@ -564,8 +564,8 @@
           ctx.closePath();
           const g = ctx.createLinearGradient(0, TOPY, 0, sb);
           g.addColorStop(0,   `rgba(${TOPCOL},0.95)`);
-          g.addColorStop(0.7, `rgba(185,128,26,0.92)`);
-          g.addColorStop(1,   `rgba(148,96,14,0.88)`);
+          g.addColorStop(0.7, `rgba(100,148,230,0.92)`);
+          g.addColorStop(1,   `rgba(70,110,200,0.88)`);
           ctx.fillStyle = g; ctx.fill();
         }
 
@@ -581,7 +581,7 @@
           ctx.closePath();
           const g = ctx.createLinearGradient(0, st, 0, BOTY);
           g.addColorStop(0, `rgba(${BOTCOL},0.90)`);
-          g.addColorStop(1, `rgba(88,54,7,0.95)`);
+          g.addColorStop(1, `rgba(30,60,140,0.95)`);
           ctx.fillStyle = g; ctx.fill();
         }
 
@@ -589,7 +589,7 @@
         for (const p of particles) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(222,176,44,${p.a})`;
+          ctx.fillStyle = `rgba(160,200,255,${p.a})`;
           ctx.fill();
         }
 
@@ -597,7 +597,7 @@
 
         /* outline */
         hourglassPath();
-        ctx.strokeStyle = 'rgba(192,136,12,0.65)';
+        ctx.strokeStyle = 'rgba(60,110,220,0.65)';
         ctx.lineWidth   = 1.5;
         ctx.stroke();
 
@@ -605,7 +605,7 @@
         ctx.beginPath();
         ctx.moveTo(CX - NECK - 1, MIDY);
         ctx.lineTo(CX + NECK + 1, MIDY);
-        ctx.strokeStyle = 'rgba(238,196,68,0.3)';
+        ctx.strokeStyle = 'rgba(140,180,255,0.3)';
         ctx.lineWidth   = 1;
         ctx.stroke();
 
