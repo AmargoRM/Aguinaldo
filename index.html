@@ -1,634 +1,547 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-skin="zafiro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aguinaldo 2026</title>
   <style>
-    /* === TOKENS — Dark-first design === */
+    /* === TOKENS — Zafiro (2026) === */
     :root {
-      --bg:          #05080f;
-      --bg2:         #08101e;
-      --surface:     #0e1830;
-      --surface2:    #162040;
-      --text:        #8090bc;
-      --text-dim:    #304068;
-      --text-bright: #b0c0e0;
-      --accent:      #3060c8;
-      --gold:        #7aaaf0;
-      --gold-dim:    #3460a0;
-      --border:      #182040;
-      --border2:     #243060;
+      --bg:#05080f; --bg2:#08101e; --surface:#0e1830; --surface2:#162040;
+      --text:#8090bc; --text-dim:#304068; --text-bright:#b0c0e0;
+      --accent:#3060c8; --gold:#7aaaf0; --gold-dim:#3460a0;
+      --border:#182040; --border2:#243060; --danger:#c84a4a; --glass:rgba(10,7,2,.55);
     }
-
     @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
-        --bg:          #eef1fc;
-        --bg2:         #e4e9f8;
-        --surface:     #d8e0f4;
-        --surface2:    #ccd6f0;
-        --text:        #0a1848;
-        --text-dim:    #4060a0;
-        --text-bright: #060e30;
-        --accent:      #2448a8;
-        --gold:        #1030a0;
-        --gold-dim:    #2448a8;
-        --border:      #a0b4e0;
-        --border2:     #8098cc;
+      :root:not([data-theme="dark"]):not([data-skin="apocalipsis"]) {
+        --bg:#eef1fc; --bg2:#e4e9f8; --surface:#d8e0f4; --surface2:#ccd6f0;
+        --text:#0a1848; --text-dim:#4060a0; --text-bright:#060e30;
+        --accent:#2448a8; --gold:#1030a0; --gold-dim:#2448a8;
+        --border:#a0b4e0; --border2:#8098cc; --glass:rgba(36,72,168,.10);
       }
     }
-
-    :root[data-theme="light"] {
-      --bg:          #eef1fc;
-      --bg2:         #e4e9f8;
-      --surface:     #d8e0f4;
-      --surface2:    #ccd6f0;
-      --text:        #0a1848;
-      --text-dim:    #4060a0;
-      --text-bright: #060e30;
-      --accent:      #2448a8;
-      --gold:        #1030a0;
-      --gold-dim:    #2448a8;
-      --border:      #a0b4e0;
-      --border2:     #8098cc;
+    :root[data-theme="light"]:not([data-skin="apocalipsis"]) {
+      --bg:#eef1fc; --bg2:#e4e9f8; --surface:#d8e0f4; --surface2:#ccd6f0;
+      --text:#0a1848; --text-dim:#4060a0; --text-bright:#060e30;
+      --accent:#2448a8; --gold:#1030a0; --gold-dim:#2448a8;
+      --border:#a0b4e0; --border2:#8098cc; --glass:rgba(36,72,168,.10);
+    }
+    /* === TOKENS — Apocalipsis (2027+), siempre oscuro === */
+    :root[data-skin="apocalipsis"] {
+      --bg:#0a0504; --bg2:#140806; --surface:#1c0c08; --surface2:#2a120c;
+      --text:#c49a84; --text-dim:#6e4234; --text-bright:#f0d2bc;
+      --accent:#e0522a; --gold:#ff8a3c; --gold-dim:#a8401e;
+      --border:#3a1810; --border2:#5a2414; --danger:#ff4a2a; --glass:rgba(20,4,0,.6);
     }
 
-    /* === RESET === */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Georgia, 'Times New Roman', serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 1.25rem 5rem;
+      background:var(--bg); color:var(--text);
+      font-family:Georgia,'Times New Roman',serif;
+      min-height:100vh; display:flex; flex-direction:column; align-items:center;
+      padding:0 1rem 5rem; overflow-x:hidden; transition:background .6s;
     }
+    .mono { font-family:'Courier New',Courier,monospace; }
+
+
+    #fx { position:fixed; inset:0; pointer-events:none; z-index:0; }
+    main { position:relative; z-index:1; width:100%; display:flex; flex-direction:column; align-items:center; }
 
     /* === HEADER === */
-    .header {
-      text-align: center;
-      padding: 4rem 1rem 2rem;
-      max-width: 580px;
-      width: 100%;
-    }
-
-    .eyebrow {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.38em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1.4rem;
-    }
-
-    .title {
-      font-size: clamp(2.6rem, 9vw, 4.8rem);
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.0;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-
-    .title-sub {
-      display: block;
-      font-size: 0.35em;
-      font-weight: 400;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      margin-top: 0.55em;
-      font-style: italic;
-    }
-
-    .subtitle {
-      margin-top: 1.3rem;
-      font-size: 0.92rem;
-      color: var(--text-dim);
-      font-style: italic;
-      line-height: 1.65;
-      max-width: 380px;
-      margin-left: auto;
-      margin-right: auto;
-    }
+    .header { text-align:center; padding:3.5rem 0 1.6rem; max-width:580px; width:100%; }
+    .eyebrow { font-size:.62rem; letter-spacing:.38em; text-transform:uppercase; color:var(--text-dim); margin-bottom:1.4rem; }
+    .title { font-size:clamp(2.6rem,9vw,4.8rem); font-weight:700; color:var(--gold); line-height:1; letter-spacing:-.025em; text-wrap:balance; }
+    [data-skin="apocalipsis"] .title { text-shadow:0 0 24px rgba(255,90,30,.45); }
+    .title-sub { display:block; font-size:.35em; font-weight:400; color:var(--text-dim); letter-spacing:.06em; margin-top:.55em; font-style:italic; }
+    .subtitle { margin:1.3rem auto 0; font-size:.92rem; color:var(--text-dim); font-style:italic; line-height:1.65; max-width:400px; }
 
     /* === HOURGLASS === */
-    .hourglass-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.7rem;
-      margin: 2.2rem 0 1.6rem;
-    }
+    .hourglass-section { display:flex; flex-direction:column; align-items:center; gap:.7rem; margin:1.8rem 0 1.6rem; }
+    #hourglass { display:block; }
+    #hourglass.flip { animation:flip 1.8s cubic-bezier(.6,-.3,.3,1.3) .4s both; }
+    @keyframes flip { from{transform:rotate(0)} to{transform:rotate(180deg)} }
+    .progress-bar-wrap { width:140px; height:3px; background:var(--border); border-radius:2px; overflow:hidden; }
+    .progress-bar-fill { height:100%; background:var(--gold-dim); transition:width .8s linear; }
+    .progress-text { font-size:.56rem; letter-spacing:.22em; text-transform:uppercase; color:var(--text-dim); text-align:center; }
 
-    #hourglass { display: block; }
-
-    .progress-bar-wrap {
-      width: 140px;
-      height: 3px;
-      background: var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--gold-dim);
-      border-radius: 2px;
-      transition: width 0.8s linear;
-    }
-
-    .progress-text {
-      font-family: 'Courier New', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
+    /* === THREAT (2027) === */
+    .threat { display:none; margin-bottom:1.2rem; text-align:center; }
+    [data-skin="apocalipsis"] .threat { display:block; }
+    .threat-lbl { font-size:.55rem; letter-spacing:.3em; text-transform:uppercase; color:var(--text-dim); }
+    .threat-pips { display:flex; gap:4px; justify-content:center; margin:.5rem 0 .4rem; }
+    .threat-pips i { width:26px; height:6px; background:var(--border); border-radius:1px; }
+    .threat-pips i.on { background:var(--accent); box-shadow:0 0 8px var(--accent); }
+    .threat-name { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
 
     /* === COUNTDOWN === */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-      max-width: 430px;
-      width: 100%;
-    }
+    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:.55rem; max-width:430px; width:100%; }
+    .unit { background:var(--surface); border:1px solid var(--border); padding:1.1rem .4rem .85rem; text-align:center; border-radius:2px; }
+    .unit-num { display:block; font-size:clamp(2.1rem,6.5vw,3.2rem); font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; line-height:1; }
+    .unit-lbl { display:block; font-size:.48rem; letter-spacing:.28em; text-transform:uppercase; color:var(--text-dim); margin-top:.5rem; }
+    .final-week .unit { border-color:var(--border2); animation:throb 2s ease-in-out infinite; }
+    @keyframes throb { 50% { box-shadow:0 0 18px -4px var(--accent); } }
 
-    .unit {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.1rem 0.4rem 0.85rem;
-      text-align: center;
-      border-radius: 2px;
-    }
+    .target-badge { margin:1.5rem 0 2.2rem; display:inline-flex; align-items:center; gap:.8rem; border:1px solid var(--border2); padding:.5rem 1.3rem; border-radius:2px; text-align:center; }
+    .badge-dot { width:5px; height:5px; border-radius:50%; background:var(--accent); flex-shrink:0; animation:pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity:.35; } }
+    .badge-text { font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
 
-    .unit-num {
-      display: block;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: clamp(2.1rem, 6.5vw, 3.2rem);
-      font-weight: 700;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .unit-lbl {
-      display: block;
-      font-family: 'Courier New', monospace;
-      font-size: 0.48rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-top: 0.5rem;
-    }
-
-    /* === TARGET BADGE === */
-    .target-badge {
-      margin: 1.5rem 0 2.2rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      border: 1px solid var(--border2);
-      padding: 0.5rem 1.3rem;
-      border-radius: 2px;
-    }
-
-    .badge-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.35; }
-    }
-
-    .badge-text {
-      font-family: 'Courier New', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    /* === DIVIDER === */
-    .hr {
-      width: 100%;
-      max-width: 480px;
-      height: 1px;
-      background: var(--border);
-    }
+    .hr { width:100%; max-width:480px; height:1px; background:var(--border); }
 
     /* === PHRASE === */
-    .phrase-section {
-      max-width: 500px;
-      width: 100%;
-      margin-top: 2rem;
-    }
+    .phrase-section { max-width:500px; width:100%; margin-top:2rem; }
+    .section-label { font-size:.56rem; letter-spacing:.32em; text-transform:uppercase; color:var(--text-dim); margin-bottom:1rem; text-align:center; }
+    .phrase-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.7rem 1.6rem; border-radius:2px; }
+    .phenom { display:none; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:.8rem; }
+    [data-skin="apocalipsis"] .phenom { display:block; }
+    .phrase-quote { font-size:clamp(1rem,2.8vw,1.18rem); line-height:1.72; color:var(--text-bright); font-style:italic; text-wrap:balance; }
+    .phrase-meta { margin-top:1.2rem; display:flex; align-items:center; gap:.9rem; }
+    .meta-rule { flex:1; height:1px; background:var(--border); }
+    .meta-text { font-size:.53rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-dim); white-space:nowrap; }
 
-    .section-label {
-      font-family: 'Courier New', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1rem;
-      text-align: center;
-    }
+    /* === FIESTA (4 dic) === */
+    .fiesta { display:none; max-width:500px; width:100%; margin-top:2rem; }
+    body.is-fiesta .fiesta { display:block; }
+    body.is-fiesta .countdown, body.is-fiesta .threat { display:none; }
+    .llego { text-align:center; font-size:clamp(3.5rem,14vw,6rem); font-weight:700; color:var(--gold);
+      letter-spacing:-.03em; animation:shake .5s 2.2s 3; }
+    @keyframes shake { 25%{transform:translateX(-6px) rotate(-1deg)} 75%{transform:translateX(6px) rotate(1deg)} }
+    .meter { background:var(--surface); border:1px solid var(--border); padding:1.4rem 1.4rem 1.1rem; border-radius:2px; margin-top:1.6rem; }
+    .meter-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.6rem; }
+    .meter-top span:first-child { font-size:.56rem; letter-spacing:.25em; text-transform:uppercase; color:var(--text-dim); }
+    .meter-pct { font-size:1.6rem; font-weight:700; color:var(--gold); }
+    .meter-bar { height:10px; background:var(--border); border-radius:2px; overflow:hidden; }
+    .meter-fill { height:100%; background:linear-gradient(90deg,var(--danger),var(--gold)); transition:width 1s; }
+    .ledger { list-style:none; margin-top:1rem; font-size:.7rem; line-height:1.9; }
+    .ledger li { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px dashed var(--border); color:var(--text-bright); }
+    .ledger li.pend { color:var(--text-dim); opacity:.55; }
+    .ledger li .amt { color:var(--danger); white-space:nowrap; }
+    .ledger li.pend .amt { color:var(--text-dim); }
+    .cert { margin-top:1.6rem; border:2px double var(--border2); padding:1.6rem 1.4rem; text-align:center; position:relative; background:var(--bg2); }
+    .cert h3 { font-size:.6rem; letter-spacing:.35em; text-transform:uppercase; color:var(--text-dim); font-weight:400; }
+    .cert .big { font-size:1.35rem; color:var(--text-bright); margin:.8rem 0; font-style:italic; line-height:1.4; }
+    .cert p { font-size:.66rem; color:var(--text); line-height:1.8; }
+    .stamp { position:absolute; right:10px; bottom:10px; transform:rotate(-14deg); border:2px solid var(--danger); color:var(--danger);
+      font:700 .55rem 'Courier New',monospace; letter-spacing:.12em; padding:.3rem .5rem; text-transform:uppercase; opacity:.8; }
+    .btn-coins { display:block; margin:1.4rem auto 0; background:none; border:1px solid var(--border2); color:var(--accent);
+      font:.62rem 'Courier New',monospace; letter-spacing:.2em; text-transform:uppercase; padding:.6rem 1.1rem; cursor:pointer; border-radius:2px; }
 
-    .phrase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      padding: 1.7rem 1.9rem;
-      border-radius: 2px;
-    }
-
-    .phrase-quote {
-      font-size: clamp(1rem, 2.8vw, 1.18rem);
-      line-height: 1.72;
-      color: var(--text-bright);
-      font-style: italic;
-      text-wrap: balance;
-    }
-
-    .phrase-meta {
-      margin-top: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .meta-rule { flex: 1; height: 1px; background: var(--border); }
-
-    .meta-text {
-      font-family: 'Courier New', monospace;
-      font-size: 0.53rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      white-space: nowrap;
-    }
-
-    /* === FOOTER === */
-    .footer {
-      margin-top: 3.5rem;
-      text-align: center;
-      max-width: 480px;
-      width: 100%;
-    }
-
-    .footer-glyph {
-      font-size: 1.8rem;
-      opacity: 0.25;
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    .footer-text {
-      font-family: 'Courier New', monospace;
-      font-size: 0.57rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      line-height: 2.1;
-    }
+    .footer { margin-top:3.5rem; text-align:center; max-width:480px; width:100%; }
+    .footer-glyph { font-size:1.8rem; opacity:.25; display:block; margin-bottom:1rem; }
+    .footer-text { font-size:.57rem; letter-spacing:.1em; color:var(--text-dim); line-height:2.1; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
     }
-
-    @media (max-width: 380px) {
-      .countdown { gap: 0.4rem; }
-      .unit { padding: 0.8rem 0.25rem 0.65rem; }
-    }
+    @media (max-width:380px) { .countdown{gap:.4rem} .unit{padding:.8rem .25rem .65rem} }
   </style>
 </head>
 <body>
+  <canvas id="fx"></canvas>
 
-  <header class="header">
-    <p class="eyebrow">Cuenta regresiva oficial &middot; 2026</p>
-    <h1 class="title">
-      El Aguinaldo
-      <span class="title-sub">llegará algún día, dicen</span>
-    </h1>
-    <p class="subtitle">
-      Una vigilia digital para los que esperamos con dignidad&hellip;
-      y los bolsillos vacíos desde enero.
-    </p>
-  </header>
+  <main>
+    <header class="header">
+      <p class="eyebrow mono" id="eyebrow">Cuenta regresiva oficial · 2026</p>
+      <h1 class="title"><span id="title">El Aguinaldo</span>
+        <span class="title-sub" id="title-sub">llegará algún día, dicen</span></h1>
+      <p class="subtitle" id="subtitle"></p>
+    </header>
 
-  <section class="hourglass-section">
-    <canvas id="hourglass"></canvas>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
+    <section class="hourglass-section">
+      <canvas id="hourglass"></canvas>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill"></div></div>
+      <p class="progress-text mono" id="prog-text">calculando…</p>
+    </section>
+
+    <div class="threat mono">
+      <p class="threat-lbl">Nivel de amenaza apocalíptica</p>
+      <div class="threat-pips" id="pips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="threat-name" id="threat-name">—</p>
     </div>
-    <p class="progress-text" id="prog-text">calculando&hellip;</p>
-  </section>
 
-  <div class="countdown">
-    <div class="unit"><span class="unit-num" id="cd-d">--</span><span class="unit-lbl">Días</span></div>
-    <div class="unit"><span class="unit-num" id="cd-h">--</span><span class="unit-lbl">Horas</span></div>
-    <div class="unit"><span class="unit-num" id="cd-m">--</span><span class="unit-lbl">Min</span></div>
-    <div class="unit"><span class="unit-num" id="cd-s">--</span><span class="unit-lbl">Seg</span></div>
-  </div>
+    <div class="countdown mono" id="countdown">
+      <div class="unit"><span class="unit-num" id="cd-d">--</span><span class="unit-lbl">Días</span></div>
+      <div class="unit"><span class="unit-num" id="cd-h">--</span><span class="unit-lbl">Horas</span></div>
+      <div class="unit"><span class="unit-num" id="cd-m">--</span><span class="unit-lbl">Min</span></div>
+      <div class="unit"><span class="unit-num" id="cd-s">--</span><span class="unit-lbl">Seg</span></div>
+    </div>
 
-  <p class="target-badge">
-    <span class="badge-dot"></span>
-    <span class="badge-text">04 de diciembre de 2026 &middot; Día del Sagrado Aguinaldo</span>
-  </p>
-
-  <div class="hr"></div>
-
-  <section class="phrase-section">
-    <p class="section-label">Sabiduría del día &middot; Para el que espera con fe</p>
-    <div class="phrase-card">
-      <p class="phrase-quote" id="phrase-text">&hellip;</p>
-      <div class="phrase-meta">
-        <div class="meta-rule"></div>
-        <span class="meta-text" id="phrase-meta">&mdash;</span>
-        <div class="meta-rule"></div>
+    <!-- 4 DE DICIEMBRE -->
+    <section class="fiesta">
+      <p class="llego">LLEGÓ.</p>
+      <div class="meter mono">
+        <div class="meter-top"><span>Aguinaldo restante · en vivo</span><span class="meter-pct" id="m-pct">100%</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="m-fill" style="width:100%"></div></div>
+        <ul class="ledger" id="ledger"></ul>
       </div>
-    </div>
-  </section>
+      <div class="cert">
+        <h3 class="mono">Certificado oficial de supervivencia</h3>
+        <p class="big" id="cert-big"></p>
+        <p id="cert-small"></p>
+        <span class="stamp">Insolvente pero vivo</span>
+      </div>
+      <button class="btn-coins" id="btn-coins">🪙 Lanzar monedas otra vez</button>
+    </section>
 
-  <footer class="footer">
-    <span class="footer-glyph">🪙</span>
-    <p class="footer-text">
-      Creado con amor, sin presupuesto y mucha esperanza.<br>
-      No se gastaron aguinaldos en su producción. No había de qué.<br>
-      &copy; 2026 &middot; Todos los derechos reservados &middot; Ninguno cobrado aún
-    </p>
-  </footer>
+    <p class="target-badge"><span class="badge-dot"></span><span class="badge-text mono" id="badge">04 de diciembre de 2026</span></p>
+    <div class="hr"></div>
 
-  <script>
-    (function () {
-      /* ─── dates ─── */
-      const TARGET   = new Date('2026-12-04T00:00:00');
-      const LAUNCH   = new Date('2026-01-01T00:00:00');
-      const DAY_ZERO = new Date('2026-08-14T00:00:00');
+    <section class="phrase-section">
+      <p class="section-label mono" id="phrase-label">Sabiduría del día</p>
+      <div class="phrase-card">
+        <p class="phenom mono" id="phenom"></p>
+        <p class="phrase-quote" id="phrase-text">…</p>
+        <div class="phrase-meta"><div class="meta-rule"></div><span class="meta-text mono" id="phrase-meta">—</span><div class="meta-rule"></div></div>
+      </div>
+    </section>
 
-      /* ─── phrases (one per day, cycling) ─── */
-      const PHRASES = [
-        "El estómago vacío tiene sus propias canciones. Hoy aprendiste una nueva.",
-        "La riqueza es temporal. La pobreza también... supuestamente.",
-        "Hoy pagaste todas tus deudas en sueños. Mañana, quizás en efectivo.",
-        "Tu billetera es tan liviana que podría volar. Ojalá volara hacia diciembre.",
-        "Comes frijoles con esperanza. La esperanza no engorda, pero tampoco cobra.",
-        "El dinero no da la felicidad, pero su ausencia da una creatividad impresionante.",
-        "Hoy sobreviviste. Eso ya es un logro digno de celebrar. Con agua.",
-        "Tu cuenta bancaria tiene tanto espacio libre que podría ser un parque público.",
-        "Los millonarios invierten en bolsa. Tú inviertes en bolsas del mercado.",
-        "La austeridad extrema también es una filosofía de vida. Involuntaria, pero filosofía.",
-        "Hoy te alimentaste de promesas. Nutritivo no es, pero saciante... tampoco.",
-        "El aguinaldo es la luz al final del túnel. Larga vida al túnel.",
-        "Recuerda: los diamantes empezaron bajo presión y sin pagar renta. Tú llevas ventaja.",
-        "Tu nivel de ahorro es tan avanzado que ni tú sabes dónde quedó el último centavo.",
-        "Hoy el lujo fue un café con azúcar. Ambos conceptos al mismo tiempo.",
-        "La miseria compartida alegra el corazón. La miseria sola también, a su manera.",
-        "Tus zapatos tienen más kilómetros que algunas aerolíneas regionales.",
-        "El budismo dice que el apego causa sufrimiento. Tú ya no te apegas a nada material. Iluminado.",
-        "La inflación subió. Tu salario no se enteró. Es una relación muy complicada.",
-        "Hoy soñaste con carne. Mañana desayunas el recuerdo del sueño. Proteína mental.",
-        "Ser pobre no es un defecto de carácter. Es un defecto del sistema. Consuélate un poco.",
-        "Tu refrigerador tiene más luz que comida. Al menos el interior está bien iluminado.",
-        "Cada día que pasa es un día menos de calvario económico. O eso te dices cada mañana.",
-        "La dignidad es gratis. Por suerte, porque es lo poco que no está en oferta.",
-        "Los griegos tenían estoicismo. Tú tienes algo más práctico: experiencia acumulada.",
-        "Hoy el menú fue lo que había. Mañana, lo que sobró de lo que había.",
-        "Tus manos vacías tienen callos de tanto trabajar. Eso vale algo. No sé exactamente qué.",
-        "El mes tiene treinta días. Tu sueldo duró cuatro. Matemáticas muy creativas.",
-        "No tienes para el lujo, pero tienes para el orgullo. El orgullo no alimenta, pero hincha el pecho.",
-        "Hoy aprendiste a hacer rendir lo que casi no existe. Habilidad de supervivencia nivel maestro.",
-        "La navidad se acerca. También las deudas de noviembre. Una carrera muy pareja.",
-        "Tus acreedores te llaman con más frecuencia que tu familia. Qué conmovedor es ser tan querido.",
-        "El optimismo es gratis. El pesimismo también. Hoy al menos tienes opciones.",
-        "Hoy el aguinaldo está exactamente un día más cerca que ayer. La matemática nunca falla.",
-        "La pobreza te enseñó a valorar lo que importa. Y lo que no importa, porque tampoco hay.",
-        "Eres tan frugal que Marie Kondo te tiene envidia. Literalmente no queda nada que botar.",
-        "Tus sueños son gratis y el banco no puede quitártelos. Al menos eso, por ahora.",
-        "El agua tibia es un arte que tú dominas. El agua caliente es un lujo reservado para diciembre.",
-        "Cada mordida cuenta cuando hay pocas. Tú comes con atención plena completamente involuntaria.",
-        "El mundo necesita personas que aprecien lo pequeño. Tú eres un ejemplo forzoso pero valioso.",
-        "Subsistir también es una forma de existir. No la más cómoda, pero filosóficamente válida.",
-        "Tu resiliencia haría llorar a cualquier coach motivacional. Por razones ligeramente distintas.",
-        "Hoy te levantaste. Contra las probabilidades económicas, seguís en pie. Absolutamente admirable.",
-        "El aguinaldo no llega, pero el recibo de la luz sí. Puntualísimo, como siempre. Ironías.",
-        "Eres experto en economía circular: todo lo que entra sale antes de que puedas contarlo.",
-        "Tu dieta es tan simple que los nutricionistas la llamarían extrema. Tú la llamas martes.",
-        "Hoy la esperanza fue tu desayuno. Mañana, si hay suerte, habrá pan también.",
-        "Cada semana que pasa es progreso. Lento, doloroso, pero indiscutible progreso hacia diciembre.",
-        "Las estrellas son gratis y las ves todas porque no hay gasto extra en electricidad. Romántico.",
-        "El tiempo es el único recurso verdaderamente igualitario. Todos esperamos con el mismo hambre.",
-        "Un día más cerca del aguinaldo. Un día más lejos de la quincena que ya se fue hace rato.",
-        "Tu creatividad culinaria con lo poco merece reconocimiento. Estrella de supervivencia, pero estrella.",
-        "Hoy fue difícil. Mañana promete serlo también. La consistencia es, sin duda, una virtud.",
-        "El aguinaldo llegará como siempre: justo a tiempo para pagar lo que ya debes de diciembre.",
-        "Sobrevivir con gracia cada día es un arte que pocos dominan. Tú lo practicas sin darte cuenta.",
-        "Ahorrar implica que sobre algo. Tú estás en una fase conceptual y filosófica del ahorro.",
-        "Diciembre está tan cerca que casi puedes oler el pavo. Desde muy lejos, pero casi.",
-        "Tus deudas maduraron más rápido que tus ingresos. La naturaleza es irónica de esa manera.",
-        "Hoy fue un día más de guerra económica. Seguís en pie. Mérito no reconocido, pero mérito.",
-        "El mes se acabó antes que los gastos. Fenómeno conocido, no por eso menos sorprendente.",
-        "Lo que no te mata te hace más creativo con el presupuesto de la próxima semana.",
-        "La esperanza tiene buen sabor. No nutre, pero acompaña bien el arroz sin acompañamiento.",
-        "Estás tan cerca del aguinaldo que casi duele más que antes. Eso es progreso emocional.",
-        "Un filósofo diría que la carencia revela el carácter. Tú ya revelaste bastante carácter.",
-        "Hoy el saldo marcó cero con una elegancia que pocas finanzas personales alcanzan.",
-        "Diciembre es el mes en que los bolsillos se llenan para vaciarse con entusiasmo navideño.",
-        "La espera tiene su propia dignidad. Nadie te la puede quitar. Ni el banco. Ni el jefe.",
-        "Falta poco para que todo esto valga la pena. O al menos para que haya qué comer tranquilo.",
-        "El aguinaldo no resuelve todo, pero hace que diciembre sea menos poema de desolación.",
-        "Hoy resististe. Mañana también. Y el 4 de diciembre, por fin, celebrarás con lo tuyo.",
-      ];
+    <footer class="footer">
+      <span class="footer-glyph" id="glyph">🪙</span>
+      <p class="footer-text mono" id="footer-text"></p>
+    </footer>
+  </main>
 
-      /* ─── countdown ─── */
-      function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+<script>
+(function () {
+  /* ───────── reloj ───────── */
+  let offset = 0;
+  const NOW = () => new Date(Date.now() + offset);
 
-      function tick() {
-        const now  = new Date();
-        const diff = TARGET - now;
+  /* ───────── estado según fecha ───────── */
+  function getState(now) {
+    const y = now.getFullYear();
+    const day = new Date(y, 11, 4), dayEnd = new Date(y, 11, 5);
+    if (now >= day && now < dayEnd)
+      return { mode: 'fiesta', year: y, start: day, end: dayEnd, skin: y >= 2027 ? 'apocalipsis' : 'zafiro' };
+    const ty = now >= dayEnd ? y + 1 : y;
+    return { mode: 'cuenta', year: ty, target: new Date(ty, 11, 4), launch: new Date(ty - 1, 11, 5),
+             skin: ty >= 2027 ? 'apocalipsis' : 'zafiro' };
+  }
 
-        if (diff <= 0) {
-          ['cd-d','cd-h','cd-m','cd-s'].forEach(id =>
-            document.getElementById(id).textContent = '00');
-          document.getElementById('phrase-text').textContent =
-            '“¡Llegó el aguinaldo! Que Dios se lo pague al que lo paga.”';
-          return;
-        }
+  /* ───────── FRASES 2026 ───────── */
+  const PHRASES_2026 = [
+    "El estómago vacío tiene sus propias canciones. Hoy aprendiste una nueva.",
+    "La riqueza es temporal. La pobreza también... supuestamente.",
+    "Tu billetera es tan liviana que podría volar. Ojalá volara hacia diciembre.",
+    "El dinero no da la felicidad, pero su ausencia da una creatividad impresionante.",
+    "Tu cuenta bancaria tiene tanto espacio libre que podría ser un parque público.",
+    "Los millonarios invierten en bolsa. Tú inviertes en bolsas del mercado.",
+    "La inflación subió. Tu salario no se enteró. Es una relación muy complicada.",
+    "Tu refrigerador tiene más luz que comida. Al menos el interior está bien iluminado.",
+    "El mes tiene treinta días. Tu sueldo duró cuatro. Matemáticas muy creativas.",
+    "Eres tan frugal que Marie Kondo te tiene envidia. Literalmente no queda nada que botar.",
+    "Eres experto en economía circular: todo lo que entra sale antes de que puedas contarlo.",
+    "Tu dieta es tan simple que los nutricionistas la llamarían extrema. Tú la llamas martes.",
+    "Ahorrar implica que sobre algo. Tú estás en una fase conceptual del ahorro.",
+    "Tus deudas maduraron más rápido que tus ingresos. La naturaleza es irónica de esa manera.",
+  ];
+  /* Última recta: una frase fija por cada día que falta (índice = días restantes) */
+  const FINAL_2026 = {
+    9: "Nueve días. Tu tarjeta de crédito ya está celebrando: lleva tres semanas gastándose el aguinaldo sin pedirte permiso.",
+    8: "Ocho días. El banco ya tiene un plan detallado para tu aguinaldo. Es más ambicioso que el tuyo y no te incluye.",
+    7: "Una semana. Dios hizo el mundo en siete días. Recursos Humanos va a tardar lo mismo en encontrar el formulario.",
+    6: "Seis días. Ya hiciste la lista de lo que vas a comprar. La lista de lo que debés la hizo otra persona hace meses, y está más avanzada.",
+    5: "Cinco días. Tus familiares ya lo presienten: llaman más, preguntan cómo estás. El cariño en diciembre es puntualísimo.",
+    4: "Cuatro días. El aguinaldo es como un ex: llega justo cuando aprendiste a vivir sin él y se va antes de que te acostumbres.",
+    3: "Tres días. Pensalo bien: no esperás plata. Esperás el permiso moral para volver a endeudarte con la frente en alto.",
+    2: "Dos días. Ya se huele el tamal. El tamal también te huele a vos, y lo que huele es desesperación con hoja de plátano.",
+    1: "Mañana. Esta noche se duerme como niño en Nochebuena. El 2 de enero se despierta como adulto en cuesta de enero.",
+    0: "Últimas horas. Un año entero esperando algo que te va a durar menos que esta frase. Ya vas por la mitad.",
+  };
+  /* 4 de diciembre: frase por bloque de horas */
+  const FIESTA_HOURS = [
+    [0,  "Medianoche. Revisaste la app del banco cuatro veces. La quinta es la vencida. La sexta es costumbre."],
+    [6,  "Amaneció con plata. Disfrutá esta sensación: es la misma que siente un helado antes del sol."],
+    [10, "Ya pagaste lo urgente. Ahora viene lo importante: decidir qué parte de lo que queda vas a fingir que ahorrás."],
+    [14, "Media jornada de millonario. Ya te reconocen en el súper. Te saludan por tu nombre y por tu saldo."],
+    [18, "Atardece. El aguinaldo también. Los dos son hermosos y los dos se van detrás de los cerros."],
+    [22, "Última hora del día sagrado. A medianoche el reloj vuelve a empezar. Y el próximo año viene con fin del mundo incluido."],
+  ];
+  /* gastos del día (hora en que ocurre, %, descripción) */
+  const LEDGER = [
+    [0,  0,  "Depositado. 100%. Respirá hondo."],
+    [6,  22, "Pago mínimo de la tarjeta"],
+    [8,  8,  "El primo que «te paga en enero»"],
+    [10, 11, "Tamales para toda la familia"],
+    [12, 15, "Marchamo, que ya viene"],
+    [14, 12, "Regalos para gente que ni te cae bien"],
+    [16, 9,  "Oferta que «era una inversión»"],
+    [18, 10, "Deuda de noviembre"],
+    [20, 7,  "Cena para celebrar que llegó"],
+  ];
 
-        document.getElementById('cd-d').textContent = pad(diff / 864e5);
-        document.getElementById('cd-h').textContent = pad((diff % 864e5) / 36e5);
-        document.getElementById('cd-m').textContent = pad((diff % 36e5) / 6e4);
-        document.getElementById('cd-s').textContent = pad((diff % 6e4) / 1e3);
+  /* ───────── 2027: FIN DEL MUNDO ───────── */
+  const APOCALIPSIS = [
+    ["Eclipse total de sol", "El sol se escondió. Revisó tu saldo y decidió que no valía la pena salir hoy."],
+    ["Lluvia de meteoritos", "Cayeron piedras del cielo sobre tres países. Tu salario sigue siendo lo que más golpea."],
+    ["Plaga de langostas", "Las langostas devoraron cosechas enteras en minutos. Novatas: tu quincena lo hace en horas y sin hacer ruido."],
+    ["Alineación planetaria", "Siete planetas se alinearon por primera vez en mil años. Tu sueldo y tus gastos siguen sin ponerse de acuerdo."],
+    ["El mar se retiró 3 km", "El océano retrocedió misteriosamente. Igual que tu plata cuando ve llegar el recibo de la luz."],
+    ["Lluvia de sangre", "Llovió rojo en el norte. Los científicos dicen que es arena del Sahara. Tu estado de cuenta dice que es otra cosa."],
+    ["Tormenta solar", "Se cayeron los satélites y el GPS. Al fin el banco no sabe dónde estás. Disfrutalo."],
+    ["Aurora boreal en el trópico", "El cielo se pintó de verde. Es el único verde que vas a ver este mes."],
+    ["Enjambre sísmico", "Doscientos temblores en un día. Tu economía lleva once meses temblando y nadie le hace un reportaje."],
+    ["Se detuvo la Tierra 1 segundo", "La Tierra dejó de girar un segundo. Tu salario lleva desde enero sin moverse y nadie lo nota."],
+    ["Cometa visible a simple vista", "Pasa cada 76 años. Más seguido que un aumento de salario, pero no mucho más."],
+    ["Las aves migran al revés", "Los pájaros vuelan hacia el norte en pleno invierno. Hasta ellos huyen del costo de vida."],
+    ["Sol rojo durante 3 días", "El sol salió del color de tus números en el banco. Coincidencia, dicen los expertos."],
+    ["Niebla negra en la capital", "No se ve nada a dos metros. Como tu futuro financiero, pero con más humedad."],
+    ["Volcán despierta tras 400 años", "El volcán hizo erupción después de cuatro siglos dormido. Tu jefe sigue dormido con lo del aumento."],
+    ["Ranas caen del cielo", "Llovieron ranas en un pueblo entero. Es más proteína de la que comiste esta semana."],
+    ["La luna se ve el doble", "Superluna récord. Ella también se infla en diciembre, como los precios."],
+    ["Apagón continental", "Medio continente sin luz. Por primera vez el recibo de electricidad te parece justo."],
+    ["Huracán categoría 6", "Inventaron una categoría nueva solo para este huracán. Para tus deudas ya iban por la doce."],
+    ["Los relojes atrasan solos", "Todos los relojes del mundo se atrasaron 4 minutos. El aguinaldo, por supuesto, no se adelantó."],
+    ["Río cambia de dirección", "El río empezó a correr hacia la montaña. Tu dinero también fluye en una sola dirección: lejos."],
+    ["Cielo sin estrellas", "Esta noche no se ve ni una estrella. Se fueron a donde se va tu sueldo."],
+    ["Invasión de medusas", "Las playas se llenaron de medusas. Pican menos que el precio del arroz."],
+    ["Granizo del tamaño de mangos", "Cayó granizo enorme. Lo único grande que te cayó del cielo este año."],
+    ["Profecía maya actualizada", "Un experto reinterpretó el calendario maya: el fin del mundo es el día 5 de cada mes, cuando ya no queda nada."],
+    ["Las abejas desaparecen", "Sin abejas no hay miel. Tranquilidad: tampoco había presupuesto para comprarla."],
+    ["Agujero en la capa de ozono", "Se abrió otro hueco en el cielo. Hace juego con el de tu bolsillo."],
+    ["Mareas récord", "La marea subió como nunca. Por fin algo sube en esta economía."],
+    ["Llegan los cuatro jinetes", "Guerra, Hambre, Peste y Muerte llegaron al pueblo. Hambre dice que ya se conocían de antes."],
+    ["Asteroide pasa rozando", "Un asteroide pasó a 30 000 km. El aguinaldo pasa igual de cerca y sin tocarte."],
+  ];
+  const THREAT = [
+    "Nivel 1 · Calma sospechosa",
+    "Nivel 2 · Langostas en la quincena",
+    "Nivel 3 · Eclipse de saldo",
+    "Nivel 4 · Meteoritos con IVA",
+    "Nivel 5 · Los jinetes piden adelanto",
+    "Nivel 6 · Fin del mundo o aguinaldo, lo que llegue primero",
+  ];
+
+  const SKINS = {
+    zafiro: {
+      eyebrow: y => 'Cuenta regresiva oficial · ' + y,
+      title: 'El Aguinaldo', sub: 'llegará algún día, dicen',
+      subtitle: 'Una vigilia digital para los que esperamos con dignidad… y los bolsillos vacíos desde enero.',
+      label: 'Sabiduría del día · Para el que espera con fe', glyph: '🪙',
+      footer: 'Creado con amor, sin presupuesto y mucha esperanza.<br>No se gastaron aguinaldos en su producción. No había de qué.<br>© 2026 · Todos los derechos reservados · Ninguno cobrado aún',
+      top: [148,190,248], top2: [70,110,200], bot: [60,100,190], bot2: [30,60,140],
+      grain: [160,200,255], line: 'rgba(60,110,220,.65)',
+    },
+    apocalipsis: {
+      eyebrow: y => 'Cuenta regresiva del fin · ' + y,
+      title: 'El Aguinaldo ' , sub: 'si es que queda mundo para cobrarlo',
+      subtitle: 'Edición apocalíptica. Cada día un fenómeno nuevo, cada fenómeno una excusa más para que no alcance.',
+      label: 'Boletín diario del fin del mundo', glyph: '☄️',
+      footer: 'Transmitiendo desde el búnker, sin presupuesto y con linterna.<br>Si estás leyendo esto, el mundo todavía no se acabó. El sueldo sí.<br>© 2027 · Todos los derechos reservados · Ninguno sobrevivirá',
+      top: [255,170,80], top2: [220,80,30], bot: [200,70,30], bot2: [110,20,10],
+      grain: [255,190,110], line: 'rgba(230,90,40,.7)',
+    },
+  };
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  let state = null, lastKey = '';
+
+  /* ───────── render general (solo cuando cambia algo grande) ───────── */
+  function applyState(now) {
+    state = getState(now);
+    const S = SKINS[state.skin];
+    document.documentElement.dataset.skin = state.skin;
+    document.body.classList.toggle('is-fiesta', state.mode === 'fiesta');
+    $('eyebrow').textContent = S.eyebrow(state.year);
+    $('title').textContent = state.skin === 'apocalipsis' ? 'El Aguinaldo ' + state.year : S.title;
+    $('title-sub').textContent = state.mode === 'fiesta' ? 'confirmado por fuentes bancarias' : S.sub;
+    $('subtitle').textContent = state.mode === 'fiesta'
+      ? 'No es un simulacro. Repetimos: no es un simulacro. Tenés 24 horas para sentirte rico.'
+      : S.subtitle;
+    $('phrase-label').textContent = state.mode === 'fiesta' ? 'Sabiduría del día sagrado' : S.label;
+    $('glyph').textContent = S.glyph;
+    $('footer-text').innerHTML = S.footer;
+    $('badge').textContent = state.mode === 'fiesta'
+      ? '04 de diciembre de ' + state.year + ' · Hoy es el día'
+      : '04 de diciembre de ' + state.year + ' · Día del Sagrado Aguinaldo';
+    document.title = 'Aguinaldo ' + state.year;
+    readGlass();
+
+    const hg = $('hourglass');
+    hg.classList.remove('flip');
+    if (state.mode === 'fiesta') { void hg.offsetWidth; hg.classList.add('flip'); coinBurst(); }
+    fxMode = state.skin === 'apocalipsis' && state.mode === 'cuenta' ? 'meteor' : (state.mode === 'fiesta' ? 'coins' : 'none');
+  }
+
+  /* ───────── cada segundo ───────── */
+  function tick() {
+    const now = NOW();
+    const s = getState(now);
+    const key = s.mode + s.year;
+    if (key !== lastKey) { lastKey = key; applyState(now); }
+
+    if (state.mode === 'cuenta') {
+      const diff = state.target - now;
+      const days = Math.floor(diff / 864e5);
+      $('cd-d').textContent = pad(days);
+      $('cd-h').textContent = pad((diff % 864e5) / 36e5);
+      $('cd-m').textContent = pad((diff % 36e5) / 6e4);
+      $('cd-s').textContent = pad((diff % 6e4) / 1e3);
+      $('countdown').classList.toggle('final-week', days < 7);
+
+      const dayIdx = Math.floor((now - state.launch) / 864e5);
+      if (state.skin === 'zafiro') {
+        $('phrase-text').textContent = '“' + (FINAL_2026[days] || PHRASES_2026[dayIdx % PHRASES_2026.length]) + '”';
+        $('phrase-meta').textContent = days <= 9 ? 'Última recta · ' + (days === 0 ? 'horas' : days + ' días') : 'Día ' + (dayIdx + 1) + ' de espera';
+      } else {
+        const [ph, txt] = APOCALIPSIS[dayIdx % APOCALIPSIS.length];
+        $('phenom').textContent = '⚠ Fenómeno del día: ' + ph;
+        $('phrase-text').textContent = '“' + txt + '”';
+        $('phrase-meta').textContent = 'Boletín n.º ' + (dayIdx + 1) + ' · ' + now.getDate() + ' de ' + MESES[now.getMonth()];
+        const p = progress(now);
+        const lvl = Math.min(5, Math.floor(p * 6));
+        [...$('pips').children].forEach((el, i) => el.classList.toggle('on', i <= lvl));
+        $('threat-name').textContent = THREAT[lvl];
       }
-
-      /* ─── phrase ─── */
-      function updatePhrase() {
-        const now       = new Date();
-        const dayIdx    = Math.floor(Math.max(0, now - DAY_ZERO) / 864e5);
-        const remaining = Math.ceil(Math.max(0, TARGET - now) / 864e5);
-        document.getElementById('phrase-text').textContent =
-          '“' + PHRASES[dayIdx % PHRASES.length] + '”';
-        document.getElementById('phrase-meta').textContent =
-          'Día ' + (dayIdx + 1) + ' de espera · ' + remaining + ' días restantes';
+    } else {
+      const h = now.getHours() + now.getMinutes() / 60;
+      let txt = FIESTA_HOURS[0][1];
+      for (const [hh, t] of FIESTA_HOURS) if (h >= hh) txt = t;
+      $('phrase-text').textContent = '“' + txt + '”';
+      $('phrase-meta').textContent = 'Día sagrado · ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      let left = 100, html = '';
+      for (const [hh, pct, desc] of LEDGER) {
+        const done = h >= hh;
+        if (done) left -= pct;
+        html += '<li class="' + (done ? '' : 'pend') + '"><span>' + pad(hh) + ':00 · ' + desc + '</span><span class="amt">' + (pct ? '−' + pct + '%' : '') + '</span></li>';
       }
+      if (h >= 22) html += '<li><span>22:00 · Lo que queda: guardalo. Va a desaparecer igual.</span><span class="amt"></span></li>';
+      $('ledger').innerHTML = html;
+      $('m-pct').textContent = left + '%';
+      $('m-fill').style.width = left + '%';
+      const survived = Math.round((state.start - new Date(state.year - 1, 11, 5)) / 864e5);
+      $('cert-big').textContent = 'Sobreviviste ' + survived + ' días sin aguinaldo.';
+      $('cert-small').innerHTML = 'Con frijoles, fe y crédito ajeno.<br>Válido hasta que se acabe la plata (aprox. 18 horas).<br>Expedido el ' + now.getDate() + ' de diciembre de ' + state.year + ' · Folio ' + (state.year * 7 % 9973) + '-' + survived;
+    }
+  }
 
-      /* ─── hourglass canvas ─── */
-      const canvas = document.getElementById('hourglass');
-      const ctx    = canvas.getContext('2d');
-      const DPR    = Math.min(window.devicePixelRatio || 1, 2);
-      const W = 140, H = 220;
-      canvas.width  = W * DPR;
-      canvas.height = H * DPR;
-      canvas.style.width  = W + 'px';
-      canvas.style.height = H + 'px';
-      ctx.scale(DPR, DPR);
+  function progress(now) {
+    if (state.mode === 'fiesta') return 1;
+    return Math.min(1, Math.max(0, (now - state.launch) / (state.target - state.launch)));
+  }
 
-      const PAD  = 14, NECK = 9;
-      const CX   = W / 2, MIDY = H / 2;
-      const TOPY = PAD, BOTY = H - PAD;
-      const TOPCOL  = [148, 190, 248];
-      const BOTCOL  = [60, 100, 190];
+  /* ───────── RELOJ DE ARENA (volumen real, no altura) ───────── */
+  const canvas = $('hourglass'), ctx = canvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const W = 140, H = 220;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.scale(DPR, DPR);
+  const PAD = 14, NECK = 4, CX = W / 2, MIDY = H / 2, TOPY = PAD, BOTY = H - PAD;
+  const HH = MIDY - TOPY, W0 = W - 2 * PAD, N = 2 * NECK, AREA = (W0 + N) / 2 * HH, K = (W0 - N) / (2 * HH);
+  const MAXH = HH * 0.84;    // altura máxima de arena: deja un hueco chico bajo el cuello para ver la caída
+  const widthAt = d => N + (W0 - N) * d / HH;            // ancho a distancia d del cuello
+  const particles = [];
+  let glassColor = 'rgba(10,7,2,.55)';
+  const readGlass = () => { glassColor = getComputedStyle(document.documentElement).getPropertyValue('--glass').trim() || glassColor; };
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', readGlass);
 
-      const particles = [];
+  function glassPath() {
+    ctx.beginPath();
+    ctx.moveTo(PAD, TOPY); ctx.lineTo(W - PAD, TOPY); ctx.lineTo(CX + NECK, MIDY);
+    ctx.lineTo(W - PAD, BOTY); ctx.lineTo(PAD, BOTY); ctx.lineTo(CX - NECK, MIDY); ctx.closePath();
+  }
+  const rgba = (c, a) => 'rgba(' + c.join(',') + ',' + a + ')';
 
-      function hourglassPath() {
-        ctx.beginPath();
-        ctx.moveTo(PAD,    TOPY);
-        ctx.lineTo(W-PAD,  TOPY);
-        ctx.lineTo(CX+NECK, MIDY);
-        ctx.lineTo(W-PAD,  BOTY);
-        ctx.lineTo(PAD,    BOTY);
-        ctx.lineTo(CX-NECK, MIDY);
-        ctx.closePath();
+  function drawHourglass() {
+    const S = SKINS[state.skin], p = progress(NOW()), r = 1 - p;
+    ctx.clearRect(0, 0, W, H);
+    glassPath(); ctx.fillStyle = glassColor; ctx.fill();
+    ctx.save(); glassPath(); ctx.clip();
+
+    /* arena de arriba: se asienta junto al cuello, área = lo que falta */
+    if (r > 0.0005) {
+      const d = r * MAXH;   // altura proporcional a lo que falta
+      const y = MIDY - d, w = widthAt(d), dip = Math.min(5, d * 0.35);
+      ctx.beginPath();
+      ctx.moveTo(CX - w / 2, y); ctx.quadraticCurveTo(CX, y + dip * 2, CX + w / 2, y);
+      ctx.lineTo(CX + NECK, MIDY); ctx.lineTo(CX - NECK, MIDY); ctx.closePath();
+      const g = ctx.createLinearGradient(0, y, 0, MIDY);
+      g.addColorStop(0, rgba(S.top, .95)); g.addColorStop(1, rgba(S.top2, .9));
+      ctx.fillStyle = g; ctx.fill();
+    }
+    /* arena de abajo: desde la base, área = lo que ya cayó, con montículo */
+    if (p > 0.0005) {
+      const e = p * MAXH;   // altura proporcional a lo que ya pasó
+      const y = BOTY - e, w = widthAt(HH - e), mound = Math.min(4, 2 + e * 0.03) * (p < 1 ? 1 : 0.4);
+      ctx.beginPath();
+      ctx.moveTo(CX - w / 2, y); ctx.quadraticCurveTo(CX, y - mound * 2, CX + w / 2, y);
+      ctx.lineTo(W - PAD, BOTY); ctx.lineTo(PAD, BOTY); ctx.closePath();
+      const g = ctx.createLinearGradient(0, y - mound, 0, BOTY);
+      g.addColorStop(0, rgba(S.bot, .92)); g.addColorStop(1, rgba(S.bot2, .95));
+      ctx.fillStyle = g; ctx.fill();
+
+      /* chorro fino mientras quede arena arriba */
+      if (r > 0.0005 && state.mode === 'cuenta') {
+        ctx.beginPath(); ctx.moveTo(CX, MIDY); ctx.lineTo(CX, y - mound);
+        ctx.strokeStyle = rgba(S.grain, .8); ctx.lineWidth = 1.4; ctx.stroke();
+        if (Math.random() < 0.35 && particles.length < 10)
+          particles.push({ x: CX + (Math.random() - .5) * 3, y: MIDY, vy: 1.5 + Math.random() * 2, r: .6 + Math.random() * .8, stop: y - mound });
       }
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const q = particles[i]; q.y += q.vy;
+      if (q.y > q.stop) { particles.splice(i, 1); continue; }
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.fillStyle = rgba(S.grain, .85); ctx.fill();
+    }
+    ctx.restore();
+    glassPath(); ctx.strokeStyle = S.line; ctx.lineWidth = 1.5; ctx.stroke();
 
-      function getProgress() {
-        const now = new Date();
-        return Math.min(1, Math.max(0, (now - LAUNCH) / (TARGET - LAUNCH)));
+    const pct = (p * 100).toFixed(1);
+    $('prog-fill').style.width = pct + '%';
+    $('prog-text').textContent = state.mode === 'fiesta'
+      ? 'Se dio vuelta · mañana empieza a caer de nuevo'
+      : (state.skin === 'apocalipsis' ? pct + '% del camino al fin' : pct + '% del año consumido en espera');
+  }
+
+  /* ───────── efectos de fondo: monedas (4 dic) y meteoritos (2027) ───────── */
+  const fx = $('fx'), fctx = fx.getContext('2d');
+  let fxMode = 'none', coins = [], meteors = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sizeFx() { fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; fctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  addEventListener('resize', sizeFx); sizeFx();
+
+  function coinBurst() {
+    if (reduce) return;
+    for (let i = 0; i < 90; i++)
+      coins.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight, vy: 2 + Math.random() * 3,
+                   vx: (Math.random() - .5) * 1.2, rot: Math.random() * 6, vr: (Math.random() - .5) * .2, s: 16 + Math.random() * 16 });
+  }
+  $('btn-coins').onclick = coinBurst;
+
+  function drawFx() {
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (coins.length) {
+      fctx.textAlign = 'center'; fctx.textBaseline = 'middle';
+      for (let i = coins.length - 1; i >= 0; i--) {
+        const c = coins[i]; c.y += c.vy; c.x += c.vx; c.rot += c.vr;
+        if (c.y > innerHeight + 30) { coins.splice(i, 1); continue; }
+        fctx.save(); fctx.translate(c.x, c.y); fctx.rotate(c.rot); fctx.scale(Math.abs(Math.cos(c.rot * 2)) * .8 + .2, 1);
+        fctx.font = c.s + 'px serif'; fctx.fillText('🪙', 0, 0); fctx.restore();
       }
-
-      function spawnGrain() {
-        particles.push({
-          x:  CX + (Math.random() - 0.5) * (NECK * 1.6),
-          y:  MIDY - 3,
-          vy: 1.4 + Math.random() * 1.8,
-          r:  0.7 + Math.random() * 1.0,
-          a:  0.75 + Math.random() * 0.25
-        });
+    }
+    if (fxMode === 'meteor' && !reduce) {
+      if (Math.random() < 0.025 && meteors.length < 4)
+        meteors.push({ x: Math.random() * innerWidth * 1.2, y: -40, v: 6 + Math.random() * 6, len: 60 + Math.random() * 90, a: 1 });
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i]; m.x -= m.v * .7; m.y += m.v; m.a -= .006;
+        if (m.a <= 0 || m.y > innerHeight + 100) { meteors.splice(i, 1); continue; }
+        const g = fctx.createLinearGradient(m.x, m.y, m.x + m.len * .7, m.y - m.len);
+        g.addColorStop(0, 'rgba(255,200,120,' + m.a + ')'); g.addColorStop(1, 'rgba(255,80,20,0)');
+        fctx.beginPath(); fctx.moveTo(m.x, m.y); fctx.lineTo(m.x + m.len * .7, m.y - m.len);
+        fctx.strokeStyle = g; fctx.lineWidth = 2; fctx.stroke();
+        fctx.beginPath(); fctx.arc(m.x, m.y, 2.2, 0, 7); fctx.fillStyle = 'rgba(255,230,180,' + m.a + ')'; fctx.fill();
       }
+    } else meteors = [];
+  }
 
-      function tickParticles() {
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.y += p.vy;
-          p.a -= 0.013;
-          if (p.a <= 0 || p.y > BOTY - 3) { particles.splice(i, 1); }
-        }
-        if (Math.random() < 0.22 && particles.length < 9) spawnGrain();
-      }
+  function loop() { drawHourglass(); drawFx(); requestAnimationFrame(loop); }
 
-      function drawFrame() {
-        ctx.clearRect(0, 0, W, H);
-        const progress = getProgress();
-
-        /* glass bg */
-        hourglassPath();
-        ctx.fillStyle = 'rgba(10, 7, 2, 0.55)';
-        ctx.fill();
-
-        ctx.save();
-        hourglassPath();
-        ctx.clip();
-
-        /* top sand (draining) */
-        const topLeft = 1 - progress;
-        if (topLeft > 0.003) {
-          const sb = TOPY + topLeft * (MIDY - TOPY);
-          const t  = (sb - TOPY) / (MIDY - TOPY);
-          const rX = (W - PAD) + t * ((CX + NECK) - (W - PAD));
-          const lX = PAD       + t * ((CX - NECK) - PAD);
-          ctx.beginPath();
-          ctx.moveTo(PAD, TOPY); ctx.lineTo(W-PAD, TOPY);
-          ctx.lineTo(rX, sb);    ctx.lineTo(lX, sb);
-          ctx.closePath();
-          const g = ctx.createLinearGradient(0, TOPY, 0, sb);
-          g.addColorStop(0,   `rgba(${TOPCOL},0.95)`);
-          g.addColorStop(0.7, `rgba(100,148,230,0.92)`);
-          g.addColorStop(1,   `rgba(70,110,200,0.88)`);
-          ctx.fillStyle = g; ctx.fill();
-        }
-
-        /* bottom sand (filling) */
-        if (progress > 0.003) {
-          const st = BOTY - progress * (BOTY - MIDY);
-          const t  = (st - MIDY) / (BOTY - MIDY);
-          const rX = (CX + NECK) + t * ((W - PAD) - (CX + NECK));
-          const lX = (CX - NECK) + t * (PAD       - (CX - NECK));
-          ctx.beginPath();
-          ctx.moveTo(lX, st);    ctx.lineTo(rX, st);
-          ctx.lineTo(W-PAD, BOTY); ctx.lineTo(PAD, BOTY);
-          ctx.closePath();
-          const g = ctx.createLinearGradient(0, st, 0, BOTY);
-          g.addColorStop(0, `rgba(${BOTCOL},0.90)`);
-          g.addColorStop(1, `rgba(30,60,140,0.95)`);
-          ctx.fillStyle = g; ctx.fill();
-        }
-
-        /* falling grains */
-        for (const p of particles) {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(160,200,255,${p.a})`;
-          ctx.fill();
-        }
-
-        ctx.restore();
-
-        /* outline */
-        hourglassPath();
-        ctx.strokeStyle = 'rgba(60,110,220,0.65)';
-        ctx.lineWidth   = 1.5;
-        ctx.stroke();
-
-        /* neck accent */
-        ctx.beginPath();
-        ctx.moveTo(CX - NECK - 1, MIDY);
-        ctx.lineTo(CX + NECK + 1, MIDY);
-        ctx.strokeStyle = 'rgba(140,180,255,0.3)';
-        ctx.lineWidth   = 1;
-        ctx.stroke();
-
-        /* update DOM progress */
-        const pct = (progress * 100).toFixed(1);
-        document.getElementById('prog-fill').style.width = pct + '%';
-        document.getElementById('prog-text').textContent =
-          pct + '% del año consumido en espera';
-      }
-
-      /* ─── animation loop ─── */
-      function loop() {
-        tickParticles();
-        drawFrame();
-        requestAnimationFrame(loop);
-      }
-
-      /* ─── boot ─── */
-      tick();
-      updatePhrase();
-      loop();
-      setInterval(tick, 1000);
-    }());
-  </script>
+  tick(); loop(); setInterval(tick, 1000);
+}());
+</script>
 </body>
 </html>
