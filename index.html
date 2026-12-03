@@ -526,6 +526,93 @@
     }
     .party-btn.ghost { background: transparent; }
 
+    /* === CLOSING (after the event) === */
+    .closing { display: none; text-align: center; max-width: 460px; width: 100%; }
+    body.cierre .closing { display: block; animation: fadeUp 2.5s ease-out both; }
+    body.cierre .countdown,
+    body.cierre .target-badge,
+    body.cierre .bank { display: none; }
+    body.cierre .hourglass-section { opacity: 0.35; transition: opacity 3s ease; }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 30%, transparent 35%, rgba(0,0,0,0.55) 100%);
+      opacity: 0;
+      transition: opacity 4s ease;
+      z-index: 5;
+    }
+    body.cierre::after { opacity: 1; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .closing-fin {
+      font-size: clamp(4rem, 18vw, 7rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      padding-left: 0.3em;
+      line-height: 1;
+      animation: finIn 3.5s ease-out both;
+    }
+    @keyframes finIn {
+      from { letter-spacing: 1.2em; opacity: 0; filter: blur(8px); }
+      to   { letter-spacing: 0.3em; opacity: 1; filter: none; }
+    }
+    .closing-sub {
+      font-style: italic;
+      color: var(--text-dim);
+      margin-top: 0.6rem;
+    }
+
+    .credits {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      margin: 1.8rem 0 1.4rem;
+      -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+              mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+    }
+    .credits-roll {
+      position: absolute;
+      left: 0; right: 0;
+      animation: roll 32s linear infinite;
+    }
+    @keyframes roll {
+      from { transform: translateY(230px); }
+      to   { transform: translateY(-100%); }
+    }
+    .cr-role {
+      font-family: 'Courier New', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 1.3rem;
+    }
+    .cr-name { font-size: 1.02rem; color: var(--text-bright); margin-top: 0.25rem; }
+    .cr-end {
+      margin-top: 2.4rem;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.6;
+    }
+    .teaser {
+      font-family: 'Courier New', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 2;
+      margin-bottom: 2rem;
+    }
+    .teaser-dim { color: var(--text-dim); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -542,12 +629,12 @@
 <body>
 
   <header class="header">
-    <p class="eyebrow">Vigilia oficial &middot; Edición tica &middot; 2026</p>
+    <p class="eyebrow" id="eyebrow">Vigilia oficial &middot; Edición tica &middot; 2026</p>
     <h1 class="title">
       El Aguinaldo
-      <span class="title-sub">cae hoy a las 6 de la tarde, mae</span>
+      <span class="title-sub" id="title-sub">cae hoy a las 6 de la tarde, mae</span>
     </h1>
-    <p class="subtitle">
+    <p class="subtitle" id="subtitle">
       Se adelantó la fiesta. Póngase cómodo, prenda la cumbia
       y refresque la app del banco con dignidad.
     </p>
@@ -559,6 +646,27 @@
       <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
     </div>
     <p class="progress-text" id="prog-text">calculando&hellip;</p>
+  </section>
+
+  <section class="closing" id="closing" aria-label="Cierre del evento">
+    <p class="closing-fin">FIN</p>
+    <p class="closing-sub">de la Vigilia del Aguinaldo 2026</p>
+    <div class="credits" aria-hidden="true">
+      <div class="credits-roll">
+        <p class="cr-role">Una producción de</p><p class="cr-name">Los Bolsillos Vacíos</p>
+        <p class="cr-role">Música original</p><p class="cr-name">«Cumbia del Aguinaldo»</p>
+        <p class="cr-role">Catering</p><p class="cr-name">Gallo pinto recalentado</p>
+        <p class="cr-role">Seguridad y vigilancia</p><p class="cr-name">La app del banco (27 revisiones)</p>
+        <p class="cr-role">Efectos especiales</p><p class="cr-name">Confeti azul, blanco y rojo</p>
+        <p class="cr-role">Coordinación de nervios</p><p class="cr-name">Usted, desde su silla</p>
+        <p class="cr-role">Limpieza del confeti</p><p class="cr-name">Nadie. Ahí se queda.</p>
+        <p class="cr-role">Agradecimiento especial</p><p class="cr-name">Al que paga el aguinaldo</p>
+        <p class="cr-role">Ningún aguinaldo fue dañado</p><p class="cr-name">durante la espera</p>
+        <p class="cr-end">Gracias por esperar con nosotros.<br>¡Pura vida!</p>
+      </div>
+    </div>
+    <p class="teaser">Próxima transmisión en <span id="teaser-cd">--</span><br>
+      <span class="teaser-dim">Algo se acerca para 2027… ☄️</span></p>
   </section>
 
   <div class="countdown">
@@ -651,6 +759,10 @@
       const TARGET   = new Date('2026-12-03T18:00:00-06:00');
       const LAUNCH   = new Date('2026-12-03T12:00:00-06:00'); /* inicio de la vigilia */
       const DAY_ZERO = new Date('2026-08-14T00:00:00');
+      /* la fiesta salta sola durante 2 horas; después, solo el cierre */
+      const PARTY_UNTIL = new Date(TARGET.getTime() + 2 * 36e5);
+      /* desde el 6 de diciembre: edición apocalíptica 2027 */
+      const APOCALIPSIS = new Date('2026-12-06T00:00:00-06:00');
 
       /* ─── phrases (one per day, cycling) ─── */
       const PHRASES = [
@@ -749,16 +861,23 @@
         const diff = TARGET - now;
         const f10  = document.getElementById('final10');
 
+        if (now >= APOCALIPSIS) { location.replace('apocalipsis.html'); return; }
+
         if (diff <= 0) {
           ['cd-d','cd-h','cd-m','cd-s'].forEach(id =>
             document.getElementById(id).textContent = '00');
           document.getElementById('phrase-text').textContent =
             '“¡Llegó el aguinaldo! Que Dios se lo pague al que lo paga.”';
-          document.getElementById('status-line').textContent =
-            '¡Cayó la harina! Ahora sí: pura vida.';
           f10.classList.remove('show');
-          if (!partyShown) { partyShown = true; startParty(); }
-          renderProgram(now);
+          if (!partyShown) {
+            partyShown = true;
+            enterClosing();
+            if (now < PARTY_UNTIL) startParty();
+          }
+          const left = APOCALIPSIS - now;
+          document.getElementById('teaser-cd').textContent =
+            (left >= 864e5 ? Math.floor(left / 864e5) + (left >= 1728e5 ? ' días ' : ' día ') : '') +
+            pad((left % 864e5) / 36e5) + ':' + pad((left % 36e5) / 6e4) + ':' + pad((left % 6e4) / 1e3);
           return;
         }
 
@@ -827,6 +946,20 @@
           p.el.classList.toggle('done', i < current);
           p.el.classList.toggle('now',  i === current);
         });
+      }
+
+      /* ─── closing mode: lights down, credits roll ─── */
+      function enterClosing() {
+        document.body.classList.add('cierre');
+        document.getElementById('eyebrow').textContent = 'Evento finalizado · Gracias por asistir';
+        document.getElementById('title-sub').textContent = 'ya cayó. Se acabó la vigilia.';
+        document.getElementById('subtitle').textContent =
+          'Se apagan las luces, se recogen las sillas y el confeti se queda donde cayó.';
+        document.getElementById('status-line').textContent =
+          'La cumbia sigue sonando para los que no se quieren ir.';
+        PROGRAM.forEach(p => { p.el.classList.add('done'); p.el.classList.remove('now'); });
+        document.querySelector('.track-artist').textContent =
+          'Los Bolsillos Vacíos · última canción de la noche';
       }
 
       /* ─── bank app gag ─── */
