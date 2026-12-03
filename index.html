@@ -300,6 +300,232 @@
       line-height: 2.1;
     }
 
+    /* === STATUS LINE === */
+    .status-line {
+      margin-top: 1rem;
+      max-width: 430px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-bright);
+      line-height: 1.6;
+      min-height: 1.6em;
+    }
+
+    /* === CUMBIA PLAYER === */
+    .player {
+      margin: 0 0 2.2rem;
+      max-width: 430px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 2px;
+      padding: 1.1rem 1.3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem 1.1rem;
+      align-items: center;
+    }
+
+    .play-btn {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: var(--surface2);
+      color: var(--gold);
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .play-btn:hover { transform: scale(1.06); }
+    .play-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .playing .play-btn { background: var(--accent); color: #fff; }
+
+    .track-title {
+      font-size: 0.98rem;
+      color: var(--text-bright);
+      font-weight: 700;
+    }
+    .track-artist {
+      font-size: 0.8rem;
+      color: var(--text);
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+
+    .player-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .eq span {
+      width: 4px; height: 4px;
+      background: var(--gold-dim);
+      border-radius: 1px;
+    }
+    .playing .eq span { animation: eq 0.6s ease-in-out infinite alternate; }
+    .playing .eq span:nth-child(2) { animation-delay: -0.2s; }
+    .playing .eq span:nth-child(3) { animation-delay: -0.4s; }
+    .playing .eq span:nth-child(4) { animation-delay: -0.1s; }
+    .playing .eq span:nth-child(5) { animation-delay: -0.5s; }
+    @keyframes eq { from { height: 3px; } to { height: 18px; } }
+
+    .vol { flex: 1; accent-color: var(--accent); }
+
+    .player-note {
+      grid-column: 1 / -1;
+      font-family: 'Courier New', monospace;
+      font-size: 0.52rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* === PROGRAM (event schedule) === */
+    .program {
+      max-width: 500px;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    .program-list { list-style: none; }
+
+    .program-item {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr;
+      gap: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      border-left: 2px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .program-time {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      padding-top: 0.15rem;
+    }
+    .program-what { font-size: 0.9rem; color: var(--text); line-height: 1.5; }
+    .program-item.done .program-what { text-decoration: line-through; opacity: 0.5; }
+    .program-item.done .program-time::after { content: ' ✓'; }
+    .program-item.now {
+      background: var(--surface);
+      border-left-color: var(--gold);
+    }
+    .program-item.now .program-what { color: var(--text-bright); font-weight: 700; }
+    .program-item.now .program-time { color: var(--gold); }
+
+    /* === BANK APP GAG === */
+    .bank {
+      margin-top: 2rem;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+    .bank-btn {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px dashed var(--gold-dim);
+      padding: 0.7rem 1.2rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .bank-btn:hover { background: var(--surface); }
+    .bank-out {
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-bright);
+      min-height: 1.5em;
+    }
+
+    /* === FINAL SECONDS + CELEBRATION OVERLAYS === */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      z-index: 50;
+    }
+    .overlay.show { display: flex; }
+
+    #final10 { background: rgba(5, 8, 15, 0.82); pointer-events: none; }
+    #final10-num {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: clamp(8rem, 40vw, 18rem);
+      color: #fff;
+      line-height: 1;
+      animation: boom 1s ease-out infinite;
+    }
+    @keyframes boom {
+      0%   { transform: scale(1.35); opacity: 0.4; }
+      30%  { transform: scale(1);    opacity: 1; }
+      100% { transform: scale(0.9);  opacity: 0.85; }
+    }
+    .final10-sub {
+      color: #b0c0e0;
+      font-style: italic;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    #party {
+      background: radial-gradient(circle at center, rgba(0,43,127,0.92), rgba(5,8,15,0.96));
+    }
+    #confetti {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 49;
+    }
+    .party-title {
+      font-size: clamp(2.6rem, 11vw, 6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.02;
+      text-shadow: 0 0 30px rgba(206,17,38,0.6);
+      animation: wiggle 0.9s ease-in-out infinite;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      50%      { transform: rotate(2deg) scale(1.04); }
+    }
+    .party-sub {
+      color: #e0e8ff;
+      font-size: clamp(1rem, 3.5vw, 1.35rem);
+      font-style: italic;
+      margin-top: 1.2rem;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .party-btns { margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+    .party-btn {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.3rem;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: #ce1126;
+      color: #fff;
+    }
+    .party-btn.ghost { background: transparent; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -316,14 +542,14 @@
 <body>
 
   <header class="header">
-    <p class="eyebrow">Cuenta regresiva oficial &middot; 2026</p>
+    <p class="eyebrow">Vigilia oficial &middot; Edición tica &middot; 2026</p>
     <h1 class="title">
       El Aguinaldo
-      <span class="title-sub">llegará algún día, dicen</span>
+      <span class="title-sub">cae hoy a las 6 de la tarde, mae</span>
     </h1>
     <p class="subtitle">
-      Una vigilia digital para los que esperamos con dignidad&hellip;
-      y los bolsillos vacíos desde enero.
+      Se adelantó la fiesta. Póngase cómodo, prenda la cumbia
+      y refresque la app del banco con dignidad.
     </p>
   </header>
 
@@ -342,12 +568,42 @@
     <div class="unit"><span class="unit-num" id="cd-s">--</span><span class="unit-lbl">Seg</span></div>
   </div>
 
+  <p class="status-line" id="status-line">&hellip;</p>
+
   <p class="target-badge">
     <span class="badge-dot"></span>
-    <span class="badge-text">04 de diciembre de 2026 &middot; Día del Sagrado Aguinaldo</span>
+    <span class="badge-text">Hoy jueves 3 de diciembre &middot; 6:00 p.m. &middot; Hora tica</span>
   </p>
 
+  <section class="player" id="player" aria-label="Reproductor de cumbia">
+    <button class="play-btn" id="play-btn" type="button" aria-label="Prender la cumbia">▶</button>
+    <div>
+      <p class="track-title">Cumbia del Aguinaldo</p>
+      <p class="track-artist">Los Bolsillos Vacíos &middot; en vivo desde su navegador</p>
+    </div>
+    <div class="player-row">
+      <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <input class="vol" id="vol" type="range" min="0" max="100" value="70" aria-label="Volumen">
+    </div>
+    <p class="player-note">
+      Canción original, tocada en vivo por su propio navegador. Sin derechos de autor,
+      sin anuncios, sin cobrar. Como el aguinaldo hasta hoy.
+    </p>
+  </section>
+
   <div class="hr"></div>
+
+  <section class="program">
+    <p class="section-label">Programa oficial de la vigilia &middot; Hoy</p>
+    <ol class="program-list" id="program-list"></ol>
+  </section>
+
+  <section class="bank">
+    <button class="bank-btn" id="bank-btn" type="button">📱 Revisar la app del banco</button>
+    <p class="bank-out" id="bank-out"></p>
+  </section>
+
+  <div class="hr" style="margin-top:2rem"></div>
 
   <section class="phrase-section">
     <p class="section-label">Sabiduría del día &middot; Para el que espera con fe</p>
@@ -370,11 +626,30 @@
     </p>
   </footer>
 
+  <div class="overlay" id="final10" aria-live="assertive">
+    <div id="final10-num">10</div>
+    <p class="final10-sub">Ya casi, mae. Ya casi.</p>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="overlay" id="party" role="dialog" aria-label="Celebración">
+    <h2 class="party-title">¡CAYÓ EL<br>AGUINALDO!</h2>
+    <p class="party-sub">
+      ¡Pura vida, mae! Revise la app del banco con calma, respire hondo
+      y no se gaste todo en tamales el primer día. (Bueno, tal vez sí.)
+    </p>
+    <div class="party-btns">
+      <button class="party-btn" id="party-music" type="button">🎺 ¡Que suene la cumbia!</button>
+      <button class="party-btn ghost" id="party-close" type="button">Cerrar fiesta</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       /* ─── dates ─── */
-      const TARGET   = new Date('2026-12-04T00:00:00');
-      const LAUNCH   = new Date('2026-01-01T00:00:00');
+      /* Hora de Costa Rica (UTC-6) fija: funciona igual desde cualquier país */
+      const TARGET   = new Date('2026-12-03T18:00:00-06:00');
+      const LAUNCH   = new Date('2026-12-03T12:00:00-06:00'); /* inicio de la vigilia */
       const DAY_ZERO = new Date('2026-08-14T00:00:00');
 
       /* ─── phrases (one per day, cycling) ─── */
@@ -448,21 +723,42 @@
         "La espera tiene su propia dignidad. Nadie te la puede quitar. Ni el banco. Ni el jefe.",
         "Falta poco para que todo esto valga la pena. O al menos para que haya qué comer tranquilo.",
         "El aguinaldo no resuelve todo, pero hace que diciembre sea menos poema de desolación.",
-        "Hoy resististe. Mañana también. Y el 4 de diciembre, por fin, celebrarás con lo tuyo.",
+        "Hoy resististe. Y a las 6 de la tarde, por fin, celebrarás con lo tuyo.",
       ];
 
       /* ─── countdown ─── */
       function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
 
+      /* ─── status line: changes as the hour approaches ─── */
+      function statusFor(diff) {
+        const min = diff / 6e4;
+        if (min > 300) return 'Todavía falta rato. Da tiempo de fingir que está bretando.';
+        if (min > 180) return 'Faltan unas horas. Vaya calentando el gallo pinto de celebración.';
+        if (min > 120) return 'Menos de tres horas. Ya se puede ir haciendo la lista de deudas.';
+        if (min > 60)  return 'Menos de dos horas. La app del banco ya lo tiene bloqueado por spam.';
+        if (min > 30)  return 'Menos de una hora. Prenda la cumbia, esto ya es oficialmente fiesta.';
+        if (min > 10)  return 'Media hora o menos. Nadie se mueve de la silla. Nadie.';
+        if (min > 1)   return 'Últimos minutos. Respire. Pura vida. Respire.';
+        return '¡Ya casi, mae! ¡Ya casi!';
+      }
+
+      let partyShown = false;
+
       function tick() {
         const now  = new Date();
         const diff = TARGET - now;
+        const f10  = document.getElementById('final10');
 
         if (diff <= 0) {
           ['cd-d','cd-h','cd-m','cd-s'].forEach(id =>
             document.getElementById(id).textContent = '00');
           document.getElementById('phrase-text').textContent =
             '“¡Llegó el aguinaldo! Que Dios se lo pague al que lo paga.”';
+          document.getElementById('status-line').textContent =
+            '¡Cayó la harina! Ahora sí: pura vida.';
+          f10.classList.remove('show');
+          if (!partyShown) { partyShown = true; startParty(); }
+          renderProgram(now);
           return;
         }
 
@@ -470,18 +766,91 @@
         document.getElementById('cd-h').textContent = pad((diff % 864e5) / 36e5);
         document.getElementById('cd-m').textContent = pad((diff % 36e5) / 6e4);
         document.getElementById('cd-s').textContent = pad((diff % 6e4) / 1e3);
+        document.getElementById('status-line').textContent = statusFor(diff);
+
+        /* last 10 seconds: big number on screen */
+        const secs = Math.floor(diff / 1000);
+        if (diff < 11000) {
+          f10.classList.add('show');
+          const n = document.getElementById('final10-num');
+          if (n.textContent !== String(secs)) {
+            n.textContent = secs;
+            n.style.animation = 'none'; void n.offsetWidth; n.style.animation = '';
+          }
+        } else {
+          f10.classList.remove('show');
+        }
+        renderProgram(now);
       }
 
       /* ─── phrase ─── */
       function updatePhrase() {
-        const now       = new Date();
-        const dayIdx    = Math.floor(Math.max(0, now - DAY_ZERO) / 864e5);
-        const remaining = Math.ceil(Math.max(0, TARGET - now) / 864e5);
+        const now    = new Date();
+        const dayIdx = Math.floor(Math.max(0, now - DAY_ZERO) / 864e5);
+        const hours  = Math.max(0, TARGET - now) / 36e5;
         document.getElementById('phrase-text').textContent =
           '“' + PHRASES[dayIdx % PHRASES.length] + '”';
         document.getElementById('phrase-meta').textContent =
-          'Día ' + (dayIdx + 1) + ' de espera · ' + remaining + ' días restantes';
+          'Día ' + (dayIdx + 1) + ' de espera · ' +
+          (hours >= 1 ? Math.floor(hours) + ' h restantes' : 'minutos restantes');
       }
+
+      /* ─── today's program (hora de Costa Rica) ─── */
+      const PROGRAM = [
+        ['12:00', '12:00 md',  'Almuerzo de fe: gallo pinto recalentado y mucha esperanza.'],
+        ['14:00', '2:00 pm',   'Primera revisión “casual” de la app del banco. Nada.'],
+        ['15:00', '3:00 pm',   'Cafecito y planificación de gastos que no vamos a cumplir.'],
+        ['16:00', '4:00 pm',   'Revisión número 27 de la app del banco. Paciencia, mae.'],
+        ['17:00', '5:00 pm',   'Calentamiento oficial: se prende la cumbia.'],
+        ['17:30', '5:30 pm',   'Ensayo de la cara de “¿ah, ya cayó? Ni me había fijado”.'],
+        ['17:50', '5:50 pm',   'Diez minutos de silencio y refrescar la app sin parar.'],
+        ['18:00', '6:00 pm',   '¡CAE LA HARINA! Fiesta, cumbia y tamales.'],
+      ].map(([hhmm, label, what]) => ({
+        at: new Date('2026-12-03T' + hhmm + ':00-06:00'), label, what
+      }));
+
+      const programList = document.getElementById('program-list');
+      PROGRAM.forEach(p => {
+        const li = document.createElement('li');
+        li.className = 'program-item';
+        li.innerHTML = '<span class="program-time"></span><span class="program-what"></span>';
+        li.children[0].textContent = p.label;
+        li.children[1].textContent = p.what;
+        programList.appendChild(li);
+        p.el = li;
+      });
+
+      function renderProgram(now) {
+        let current = -1;
+        PROGRAM.forEach((p, i) => { if (now >= p.at) current = i; });
+        PROGRAM.forEach((p, i) => {
+          p.el.classList.toggle('done', i < current);
+          p.el.classList.toggle('now',  i === current);
+        });
+      }
+
+      /* ─── bank app gag ─── */
+      const BANK_BEFORE = [
+        'Saldo: ₡3.250. Siga esperando.',
+        'Saldo: ₡3.250. Igualito que hace dos minutos.',
+        'La app dice “intente más tarde”. Más tarde = 6 pm.',
+        'Saldo: ₡3.250. Ni una teja más.',
+        'El banco le manda saludos y le pide que deje de refrescar.',
+        'Cargando… cargando… no, nada todavía.',
+        'Saldo: ₡3.250. Pero con mucha fe.',
+        'Su sesión expiró de tanto que la abrió. Vuelva a intentar.',
+      ];
+      let bankClicks = 0;
+      document.getElementById('bank-btn').addEventListener('click', () => {
+        bankClicks++;
+        const out = document.getElementById('bank-out');
+        if (new Date() >= TARGET) {
+          out.textContent = 'Revisión #' + bankClicks + ': ¡ya debería estar! Vaya a ver la app de verdad, mae.';
+        } else {
+          out.textContent = 'Revisión #' + bankClicks + ': ' +
+            BANK_BEFORE[(bankClicks - 1) % BANK_BEFORE.length];
+        }
+      });
 
       /* ─── hourglass canvas ─── */
       const canvas = document.getElementById('hourglass');
@@ -613,7 +982,7 @@
         const pct = (progress * 100).toFixed(1);
         document.getElementById('prog-fill').style.width = pct + '%';
         document.getElementById('prog-text').textContent =
-          pct + '% del año consumido en espera';
+          pct + '% de la vigilia de hoy';
       }
 
       /* ─── animation loop ─── */
@@ -622,6 +991,385 @@
         drawFrame();
         requestAnimationFrame(loop);
       }
+
+      /* ═══════════════════════════════════════════════════════════
+         CUMBIA DEL AGUINALDO
+         Original composition, synthesized live with Web Audio.
+         No samples, no external files, no copyright.
+         ═══════════════════════════════════════════════════════════ */
+      const Cumbia = (function () {
+        const BPM  = 98;
+        const STEP = 60 / BPM / 4;           /* one 16th note, seconds */
+        const NOTE = n => {                   /* 'A4', 'G#5' → Hz */
+          const m = /^([A-G])(#?)(\d)$/.exec(n);
+          const idx = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }[m[1]] + (m[2] ? 1 : 0);
+          return 440 * Math.pow(2, (idx + (+m[3] + 1) * 12 - 69) / 12);
+        };
+
+        /* chords: [bass root, bass fifth, stab notes] */
+        const CH = {
+          Am: ['A2', 'E2', ['A3','C4','E4']],
+          Dm: ['D2', 'A2', ['D4','F4','A3']],
+          G:  ['G2', 'D2', ['G3','B3','D4']],
+          C:  ['C3', 'G2', ['C4','E4','G3']],
+          F:  ['F2', 'C3', ['F3','A3','C4']],
+          E7: ['E2', 'B2', ['E3','G#3','B3','D4']],
+        };
+
+        /* melody: 8 eighth-notes per bar. '-' holds, '.' rests */
+        const PART_A = {
+          chords: ['Am','Dm','G','C','F','Dm','E7','Am'],
+          mel: [
+            '. E5 E5 E5 D5 C5 B4 C5',
+            'D5 - A4 - . F5 E5 D5',
+            'D5 - B4 - G4 - B4 D5',
+            'E5 - - - . G5 F5 E5',
+            'F5 - C5 - A4 - C5 F5',
+            'E5 D5 C5 - D5 - F5 -',
+            'E5 - G#5 - B5 - G#5 E5',
+            'A5 - - - E5 - . .',
+          ],
+        };
+        const PART_B = {
+          chords: ['Am','G','F','E7','Am','G','F','E7'],
+          mel: [
+            'A4 C5 E5 A5 - E5 C5 A4',
+            'B4 D5 G5 - . D5 B4 G4',
+            'A4 C5 F5 - E5 F5 E5 C5',
+            'B4 - G#4 - E4 - . .',
+            'A4 C5 E5 A5 - G5 E5 C5',
+            'D5 - B4 G4 - B4 D5 G5',
+            'F5 - E5 D5 C5 - B4 -',
+            'G#4 - B4 - E5 - - .',
+          ],
+        };
+        const INTRO = { chords: ['Am','Am'], mel: null };
+        const SONG  = [INTRO, PART_A, PART_B, PART_A, PART_B];   /* then loops A,B */
+
+        function parseBar(str) {
+          const toks = str.split(/\s+/);
+          const out = [];
+          toks.forEach((t, i) => {
+            if (t === '-' || t === '.') return;
+            let len = 1;
+            while (toks[i + len] === '-') len++;
+            out.push({ step: i * 2, dur: len * 2, f: NOTE(t) });
+          });
+          return out;
+        }
+        [PART_A, PART_B].forEach(p => p.parsed = p.mel.map(parseBar));
+
+        let ctx = null, master = null, noiseBuf = null;
+        let playing = false, timer = null;
+        let nextTime = 0, step = 0, bar = 0, section = 0;
+        let volume = 0.7;
+
+        function init() {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -14; comp.ratio.value = 4;
+          master = ctx.createGain();
+          master.gain.value = volume * 0.55;
+          master.connect(comp); comp.connect(ctx.destination);
+          noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+          const d = noiseBuf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+
+        function env(g, t, peak, attack, decay) {
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(peak, t + attack);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+        }
+
+        function noise(t, dur) {
+          const s = ctx.createBufferSource();
+          s.buffer = noiseBuf;
+          s.start(t, Math.random() * 0.5, dur + 0.05);
+          return s;
+        }
+
+        /* tambora / bombo */
+        function kick(t, v) {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(130, t);
+          o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+          env(g, t, v, 0.004, 0.28);
+          o.connect(g); g.connect(master);
+          o.start(t); o.stop(t + 0.35);
+        }
+
+        /* llamador / conga on the off-beat */
+        function conga(t, v, f) {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f * 1.25, t);
+          o.frequency.exponentialRampToValueAtTime(f, t + 0.03);
+          env(g, t, v, 0.003, 0.16);
+          o.connect(g); g.connect(master);
+          o.start(t); o.stop(t + 0.22);
+        }
+
+        /* güiro: scraped noise with ridges */
+        function guiro(t, long, v) {
+          const len = long ? 0.13 : 0.05;
+          const ridges = long ? 9 : 3;
+          const s = noise(t, len);
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 5200; bp.Q.value = 1.4;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0, t);
+          for (let i = 0; i < ridges; i++) {
+            const rt = t + (i / ridges) * len;
+            g.gain.setValueAtTime(v, rt);
+            g.gain.setValueAtTime(v * 0.15, rt + len / ridges * 0.55);
+          }
+          g.gain.setValueAtTime(0, t + len);
+          s.connect(bp); bp.connect(g); g.connect(master);
+        }
+
+        /* timbal / rimshot */
+        function rim(t, v) {
+          const s = noise(t, 0.08);
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass'; hp.frequency.value = 1800;
+          const g = ctx.createGain();
+          env(g, t, v, 0.002, 0.08);
+          s.connect(hp); hp.connect(g); g.connect(master);
+          const o = ctx.createOscillator(), og = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = 420;
+          env(og, t, v * 0.6, 0.002, 0.06);
+          o.connect(og); og.connect(master);
+          o.start(t); o.stop(t + 0.1);
+        }
+
+        function bass(t, f, dur) {
+          const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+          const lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          o2.type = 'sine';    o2.frequency.value = f / 2;
+          lp.type = 'lowpass'; lp.frequency.value = 700;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.55, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.25, t + dur * 0.6);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master);
+          o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+        }
+
+        /* off-beat chord stab ("chucu") */
+        function stab(t, notes) {
+          const lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          lp.type = 'lowpass'; lp.frequency.value = 2000;
+          env(g, t, 0.09, 0.005, 0.13);
+          lp.connect(g); g.connect(master);
+          notes.forEach(n => {
+            const o = ctx.createOscillator();
+            o.type = 'square'; o.frequency.value = NOTE(n);
+            o.connect(lp); o.start(t); o.stop(t + 0.2);
+          });
+        }
+
+        /* accordion-ish lead: detuned saws + vibrato */
+        function lead(t, f, dur) {
+          const g = ctx.createGain(), lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = 2;
+          const lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+          lfo.frequency.value = 5.8; lfoG.gain.value = f * 0.006;
+          lfo.connect(lfoG);
+          const end = t + dur;
+          [-7, 7].forEach(c => {
+            const o = ctx.createOscillator();
+            o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = c;
+            lfoG.connect(o.frequency);
+            o.connect(lp); o.start(t); o.stop(end + 0.08);
+          });
+          const sq = ctx.createOscillator();
+          sq.type = 'square'; sq.frequency.value = f / 2;
+          const sqg = ctx.createGain(); sqg.gain.value = 0.25;
+          sq.connect(sqg); sqg.connect(lp); sq.start(t); sq.stop(end + 0.08);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
+          g.gain.setValueAtTime(0.1, Math.max(t + 0.03, end - 0.04));
+          g.gain.exponentialRampToValueAtTime(0.0001, end + 0.06);
+          lp.connect(g); g.connect(master);
+          lfo.start(t); lfo.stop(end + 0.08);
+        }
+
+        function currentPart() {
+          const idx = section < SONG.length ? section : 1 + ((section - SONG.length) % 2);
+          return SONG[idx];
+        }
+
+        function playStep(t) {
+          const part  = currentPart();
+          const chord = CH[part.chords[bar]];
+          const s     = step;
+          const isFill = bar === part.chords.length - 1 && s >= 12;
+
+          /* percussion */
+          if (s === 0 || s === 8) kick(t, 0.9);
+          if (s === 6 || s === 14) kick(t, 0.35);
+          if (s % 4 === 2) conga(t, 0.45, s % 8 === 2 ? 210 : 260);
+          if (s % 4 === 0) guiro(t, true, 0.22);
+          if (s % 4 === 2 || s % 4 === 3) guiro(t, false, 0.16);
+          if (isFill) rim(t, 0.35);
+          else if (s === 4 || s === 12) rim(t, 0.2);
+
+          /* bass: root on 1, fifth on 3, pickups */
+          if (s === 0)  bass(t, NOTE(chord[0]), STEP * 5);
+          if (s === 6)  bass(t, NOTE(chord[0]), STEP * 1.6);
+          if (s === 8)  bass(t, NOTE(chord[1]), STEP * 5);
+          if (s === 14) bass(t, NOTE(chord[1]), STEP * 1.6);
+
+          /* off-beat chords */
+          if (s % 4 === 2) stab(t, chord[2]);
+
+          /* melody */
+          if (part.parsed) {
+            part.parsed[bar].forEach(n => {
+              if (n.step === s) lead(t, n.f, n.dur * STEP * 0.92);
+            });
+          }
+        }
+
+        function advance() {
+          step++;
+          if (step === 16) {
+            step = 0; bar++;
+            if (bar === currentPart().chords.length) { bar = 0; section++; }
+          }
+        }
+
+        function scheduler() {
+          while (nextTime < ctx.currentTime + 0.12) {
+            playStep(nextTime);
+            nextTime += STEP;
+            advance();
+          }
+        }
+
+        return {
+          start(fromTop) {
+            if (!ctx) init();
+            ctx.resume();
+            if (playing) return;
+            if (fromTop) { step = 0; bar = 0; section = 0; }
+            playing = true;
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setValueAtTime(volume * 0.55, ctx.currentTime);
+            nextTime = ctx.currentTime + 0.05;
+            timer = setInterval(scheduler, 25);
+          },
+          stop() {
+            if (!playing) return;
+            playing = false;
+            clearInterval(timer);
+            master.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+          },
+          setVolume(v) {
+            volume = v;
+            if (ctx && playing) master.gain.setTargetAtTime(v * 0.55, ctx.currentTime, 0.05);
+          },
+          get playing() { return playing; },
+        };
+      }());
+
+      /* ─── player UI ─── */
+      const playerEl = document.getElementById('player');
+      const playBtn  = document.getElementById('play-btn');
+
+      function setPlaying(on) {
+        if (on) Cumbia.start(); else Cumbia.stop();
+        playerEl.classList.toggle('playing', on);
+        playBtn.textContent = on ? '❚❚' : '▶';
+        playBtn.setAttribute('aria-label', on ? 'Bajarle a la cumbia' : 'Prender la cumbia');
+        document.getElementById('party-music').textContent =
+          on ? '⏸ Bajarle un toque' : '🎺 ¡Que suene la cumbia!';
+      }
+
+      playBtn.addEventListener('click', () => setPlaying(!Cumbia.playing));
+      document.getElementById('vol').addEventListener('input', e =>
+        Cumbia.setVolume(e.target.value / 100));
+
+      /* ─── celebration ─── */
+      const confCanvas = document.getElementById('confetti');
+      const cctx = confCanvas.getContext('2d');
+      const confetti = [];
+      /* Costa Rica flag colors + coins and bills */
+      const CONF_COLORS = ['#002b7f', '#ffffff', '#ce1126', '#7aaaf0'];
+      const CONF_EMOJI  = ['💸', '🪙', '🎉', '🫔', '💵'];
+      let confRunning = false;
+
+      function sizeConfetti() {
+        confCanvas.width  = innerWidth * DPR;
+        confCanvas.height = innerHeight * DPR;
+        cctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function addConfetti(n) {
+        for (let i = 0; i < n; i++) {
+          const emoji = Math.random() < 0.18;
+          confetti.push({
+            x: Math.random() * innerWidth,
+            y: -20 - Math.random() * innerHeight * 0.6,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: 1.5 + Math.random() * 2.8,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.2,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            c: CONF_COLORS[i % CONF_COLORS.length],
+            e: emoji ? CONF_EMOJI[Math.floor(Math.random() * CONF_EMOJI.length)] : null,
+          });
+        }
+      }
+
+      function confLoop() {
+        if (!confRunning) { cctx.clearRect(0, 0, innerWidth, innerHeight); return; }
+        cctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (const p of confetti) {
+          p.x += p.vx + Math.sin(p.y / 40) * 0.6;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > innerHeight + 30) { p.y = -20; p.x = Math.random() * innerWidth; }
+          cctx.save();
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          if (p.e) {
+            cctx.font = '22px serif';
+            cctx.fillText(p.e, -11, 8);
+          } else {
+            cctx.fillStyle = p.c;
+            cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          cctx.restore();
+        }
+        requestAnimationFrame(confLoop);
+      }
+
+      function startParty() {
+        document.getElementById('party').classList.add('show');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        sizeConfetti();
+        addConfetti(reduce ? 30 : 160);
+        if (!confRunning) { confRunning = true; confLoop(); }
+        /* if the cumbia was already on, celebrate out loud */
+        if (Cumbia.playing && 'speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance('¡Cayó el aguinaldo, mae! ¡Pura vida!');
+          u.lang = 'es-CR'; u.rate = 1.05; u.pitch = 1.2;
+          speechSynthesis.speak(u);
+        }
+      }
+
+      addEventListener('resize', () => { if (confRunning) sizeConfetti(); });
+
+      document.getElementById('party-music').addEventListener('click', () =>
+        setPlaying(!Cumbia.playing));
+      document.getElementById('party-close').addEventListener('click', () => {
+        document.getElementById('party').classList.remove('show');
+        confRunning = false;
+      });
 
       /* ─── boot ─── */
       tick();
